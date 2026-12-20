@@ -1,0 +1,2 @@
+# Skenario 1: Cold start (cache masih kosong, 4 blok berbeda)
+0 4 8 12

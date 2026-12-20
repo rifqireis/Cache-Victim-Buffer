@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+
+# OS / Editor
+.DS_Store
+*~
+*.swp
+.vscode/
+.idea/
+
+# Temporary / Scratch
+*.tmp
+
+# Keep only architecture block diagrams inside docs/
+# (exclude local guides, references, drafts, duplicates, archives, and zips)
+docs/*
+!docs/A. Desain Baseline (Direct-Mapped Cache - 8 Blok).drawio.drawio
+!docs/B. Desain Usulan (2-Way Set-Associative + Victim Buffer).drawio.drawio
+!docs/diagram_baseline.jpeg
+!docs/diagram_usulan.jpeg
+
+# Local submission staging directory
+submission/

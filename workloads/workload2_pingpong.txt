@@ -1,0 +1,8 @@
+# Workload 2: Konflik berulang di indeks yang sama (total 32 akses)
+# Kelipatan 32 (0, 32, 64, 96) selalu jatuh ke Index 0 di Baseline dan Set 0 di Usulan.
+# Fase 1: 2 blok bolak-balik
+0 32 0 32 0 32 0 32
+# Fase 2: tambah blok 64 lalu balik ke 0 dan 32
+64 0 32 64 0 32 0 32
+# Fase 3: putaran 4 blok (pas dengan 2 way + 2 entri Victim Buffer)
+96 0 32 64 96 0 32 64 96 0 32 64 96 0 32 64

@@ -1,0 +1,2 @@
+# Skenario 3: Konflik di Baseline (0 dan 32 sama-sama Index 0) yang jadi Hit di 2-Way
+0 32 0 32 0 32
