@@ -113,7 +113,7 @@ Tabel lengkap (termasuk hasil 6 skenario wajib dan rincian bit metadata) ada di 
 Beberapa hal yang terlihat dari hasil di atas:
 - Pada Workload 1 (sekuensial 32 byte), keempat model sama persis karena seluruh blok muat di cache utama.
 - Pada Workload 2 (konflik berulang kelipatan 32 di Index 0), Baseline mengalami miss 100%. Pemetaan 2-way saja menaikkan hit rate menjadi 25.00% (`AMAT 15.25`), dan tambahan Victim Buffer mendorong hit rate efektif sampai 87.50% (`AMAT 4.00` pada v2).
-- Pada Workload 3 (campuran), 2-way menyumbang kenaikan `+26.53%` hit rate dan Victim Buffer menambah `+14.29%` lagi hingga total 75.51%.
+- Pada Workload 3 (campuran), 2-way menyumbang kenaikan `+26.53 pp` (poin persentase) hit rate dan Victim Buffer menambah `+14.29 pp` lagi hingga total 75.51%.
 - Perbandingan `v1` vs `v2` menunjukkan trade-off tergantung pola akses: `v2` (swap) unggul tipis di Workload 3 (`5.7959` dibanding `5.8367` siklus) karena blok hangat kembali ke cache utama, sedangkan di Workload 2 yang berisi rotasi siklik 3 sampai 4 blok, `v1` (no-swap) sedikit lebih cepat (`3.7188` dibanding `4.0000` siklus).
 - Pada skenario `s5_capacity_overflow` (16 blok unik bergantian), kedua desain sama-sama mengalami 32/32 miss karena ukuran working set melebihi total kapasitas 10 blok (8 cache utama + 2 Victim Buffer).
 
@@ -124,5 +124,5 @@ Catatan teknis untuk tim: pada Workload 2 kita memakai alamat kelipatan 32 (`0, 
 Selama pengembangan kode simulator dan perapihan dokumentasi, AI generatif digunakan sebagai alat bantu penulisan kode, penyusunan struktur pengujian, dan penyuntingan dokumen. Seluruh spesifikasi arsitektur, pemecahan bit alamat, perhitungan metadata (32 vs 44 vs 59 bit), rancangan trace uji, serta angka hasil eksperimen diperiksa ulang terhadap referensi kuliah dan diverifikasi lewat 11 unit test otomatis (`unittest`) serta pengecekan trace manual langkah demi langkah. Repositori ini dibuat untuk keperluan tugas kuliah (bebas dipakai ulang untuk referensi belajar).
 
 ## Referensi
-- Jouppi, N. P. (1990). *Improving direct-mapped cache performance by the addition of a small fully-associative cache and prefetch buffers*. Proceedings of ISCA ’90, 364–373.
-- Patterson, D. A., & Hennessy, J. L. *Computer Organization and Design (RISC-V Edition)*, Chapter 5: Exploiting Memory Hierarchy.
+- Jouppi, N. P. (1990). *Improving direct-mapped cache performance by the addition of a small fully-associative cache and prefetch buffers*. Proceedings of the 17th Annual International Symposium on Computer Architecture (ISCA ’90), 364–373. https://doi.org/10.1145/325096.325162
+- Patterson, D. A., & Hennessy, J. L. (2017). *Computer Organization and Design: The Hardware/Software Interface* (RISC-V ed.). Morgan Kaufmann.
